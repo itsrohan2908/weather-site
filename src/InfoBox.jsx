@@ -51,6 +51,7 @@ export default function InfoBox({info}){
           <p>Min Temp = {info.tempMin}&deg;C</p>
           <p>Max Temp = {info.tempMax}&deg;C</p>
           <p>The weather can be described as <i>{info.description}</i> and feels like {info.feelsLike}&deg;C</p>
+          <p>location = {info.location}</p>
         </Typography>
       </CardContent>
     </Card>
