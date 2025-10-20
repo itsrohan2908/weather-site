@@ -2,11 +2,13 @@ import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
 import CardMedia from '@mui/material/CardMedia';
 import Typography from '@mui/material/Typography';
+import Link from '@mui/material/Link';
 import './InfoBox.css';
 import WbSunnyIcon from '@mui/icons-material/WbSunny';
 import AcUnitIcon from '@mui/icons-material/AcUnit';
 import ThunderstormIcon from '@mui/icons-material/Thunderstorm';
 import ParkIcon from '@mui/icons-material/Park';
+import LocationOnIcon from '@mui/icons-material/LocationOn';
 
 export default function InfoBox({info}){
 
@@ -14,6 +16,12 @@ export default function InfoBox({info}){
     const MILD_URL = "https://media.istockphoto.com/id/1072060914/photo/mountain-landscape-in-nice-weather-at-sunrise-green-grassy-steep-hill-foggy-valley-and.jpg?s=170667a&w=0&k=20&c=3Mu4PrLAOuO6xXY06-fV-UpNHDSe4PSibPfzg80s030=";
     const COLD_URL = "https://s7d2.scene7.com/is/image/TWCNews/snowy_ice_trees_branchescroppedjpg";
     const RAIN_URL = "https://static.vecteezy.com/system/resources/thumbnails/043/032/572/small/a-lone-umbrella-on-a-wet-park-bench-during-in-the-rain-photo.jpg";
+
+    // Function to open Google Maps with the city location
+    const openGoogleMaps = () => {
+        const mapsUrl = `https://www.google.com/maps/search/${encodeURIComponent(info.city)}`;
+        window.open(mapsUrl, '_blank');
+    };
 
     return(
     <div className="InfoBox" >
@@ -34,8 +42,22 @@ export default function InfoBox({info}){
         title="green iguana"
       />
       <CardContent >
-        <Typography gutterBottom variant="h5" component="div">
-          {info.city} {
+        <Typography gutterBottom variant="h5" component="div" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
+          <Link 
+            onClick={openGoogleMaps}
+            style={{ 
+              cursor: 'pointer', 
+              textDecoration: 'none', 
+              color: 'inherit',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '4px'
+            }}
+          >
+            <LocationOnIcon fontSize="small" />
+            {info.city}
+          </Link>
+          {
           info.humidity > 80 
             ? <ThunderstormIcon />
             : info.temp > 22
@@ -51,7 +73,6 @@ export default function InfoBox({info}){
           <p>Min Temp = {info.tempMin}&deg;C</p>
           <p>Max Temp = {info.tempMax}&deg;C</p>
           <p>The weather can be described as <i>{info.description}</i> and feels like {info.feelsLike}&deg;C</p>
-          <p>location = {info.location}</p>
         </Typography>
       </CardContent>
     </Card>
